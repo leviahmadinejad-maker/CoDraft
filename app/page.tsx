@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, FileCheck2, FilePlus2, FileText } from "lucide-react";
 import { pickUserColor } from "@/lib/utils";
@@ -14,13 +14,19 @@ export default function HomePage() {
   const [error, setError] = useState("");
   const [isCreating, setIsCreating] = useState(false);
 
+  // Pastikan input selalu kosong saat halaman dimuat atau di-refresh
+  useEffect(() => {
+    setUserName("");
+    setRoomTitle("");
+  }, []);
+
   const handleCreateRoom = (e: React.FormEvent) => {
     e.preventDefault();
     const cleanName = userName.trim();
     const cleanTitle = roomTitle.trim();
 
     if (!cleanName || !cleanTitle) {
-      setError("Isi Nama Tampilan dan Judul Proposal.");
+      setError("Isi Username dan Project.");
       return;
     }
 
@@ -57,8 +63,8 @@ export default function HomePage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#F1F5F9] px-4 py-8">
       <div className="w-full max-w-[420px] rounded-2xl border border-slate-200/90 bg-white p-7 shadow-[0_8px_30px_rgba(15,23,42,0.06)]">
-        {/* Minimal Logo & Open Source Badge */}
-        <div className="mb-6 flex items-center justify-between">
+        {/* Minimal Logo */}
+        <div className="mb-6 flex items-center">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white">
               <FileText className="h-4 w-4" />
@@ -67,49 +73,48 @@ export default function HomePage() {
               Co<span className="text-indigo-600">Draft</span>
             </span>
           </div>
-          <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
-            Open Source • MIT
-          </span>
         </div>
 
-        {/* Instant Entry Form */}
-        <form onSubmit={handleCreateRoom} className="space-y-4">
+        {/* Instant Entry Form (Autofill Disabled) */}
+        <form onSubmit={handleCreateRoom} autoComplete="off" className="space-y-4">
           <div>
             <label
-              htmlFor="userName"
+              htmlFor="codraft_entry_user"
               className="mb-1.5 block text-xs font-semibold text-slate-700"
             >
-              Nama Tampilan
+              Username
             </label>
             <input
-              id="userName"
+              id="codraft_entry_user"
+              name="codraft_entry_user_no_autofill"
               type="text"
               required
               autoFocus
+              autoComplete="new-password"
               maxLength={40}
               value={userName}
               onChange={(e) => setUserName(e.target.value)}
-              placeholder="Contoh: Raka Pratama"
-              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15"
+              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15"
             />
           </div>
 
           <div>
             <label
-              htmlFor="roomTitle"
+              htmlFor="codraft_entry_project"
               className="mb-1.5 block text-xs font-semibold text-slate-700"
             >
-              Judul Proposal / Proyek
+              Project
             </label>
             <input
-              id="roomTitle"
+              id="codraft_entry_project"
+              name="codraft_entry_project_no_autofill"
               type="text"
               required
+              autoComplete="new-password"
               maxLength={140}
               value={roomTitle}
               onChange={(e) => setRoomTitle(e.target.value)}
-              placeholder="Contoh: Sistem Deteksi Dini Banjir Berbasis IoT"
-              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15"
+              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15"
             />
           </div>
 

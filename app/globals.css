@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* A4 Paper & Tiptap ProseMirror Typography */
+.ProseMirror {
+  outline: none;
+  color: #0f172a;
+  font-size: 11pt;
+  line-height: 1.65;
+}
+
+.ProseMirror h1 {
+  font-size: 18pt;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 0;
+  margin-bottom: 0.45rem;
+  letter-spacing: -0.015em;
+  color: #0f172a;
+}
+
+.ProseMirror h2 {
+  font-size: 13pt;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-top: 1.35rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid #e2e8f0;
+  color: #0f172a;
+}
+
+.ProseMirror h3 {
+  font-size: 11.5pt;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 0.95rem;
+  margin-bottom: 0.35rem;
+  color: #1e293b;
+}
+
+.ProseMirror p {
+  margin-top: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 1.4rem;
+  margin-top: 0.35rem;
+  margin-bottom: 0.6rem;
+}
+
+.ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 1.4rem;
+  margin-top: 0.35rem;
+  margin-bottom: 0.6rem;
+}
+
+.ProseMirror li {
+  margin-top: 0.2rem;
+  margin-bottom: 0.2rem;
+}
+
+/* Proposal Tables inside A4 Canvas */
+.ProseMirror table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.65rem;
+  margin-bottom: 0.95rem;
+  table-layout: fixed;
+  font-size: 10pt;
+}
+
+.ProseMirror th,
+.ProseMirror td {
+  border: 1px solid #cbd5e1;
+  padding: 0.45rem 0.6rem;
+  vertical-align: top;
+  text-align: left;
+  word-break: break-word;
+}
+
+.ProseMirror th {
+  background-color: #f8fafc;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.ProseMirror .selectedCell:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(79, 70, 229, 0.08);
+  pointer-events: none;
+}
+
+.ProseMirror th,
+.ProseMirror td {
+  position: relative;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #94a3b8;
+  pointer-events: none;
+  height: 0;
+}
+
+/* Inline AI Dosen Penguji Highlight Marks */
+.critique-highlight {
+  cursor: pointer;
+  border-radius: 3px;
+  padding: 0 2px;
+  transition: filter 0.15s ease;
+}
+
+.critique-highlight:hover {
+  filter: brightness(0.95);
+}
+
+.critique-highlight--red {
+  background-color: rgba(254, 205, 211, 0.72);
+  border-bottom: 2px solid #e11d48;
+  color: inherit;
+}
+
+.critique-highlight--yellow {
+  background-color: rgba(254, 240, 138, 0.78);
+  border-bottom: 2px solid #d97706;
+  color: inherit;
+}
+
+/* Yjs Remote Collaboration Caret */
+.collaboration-cursor__caret {
+  position: relative;
+  margin-left: -1px;
+  margin-right: -1px;
+  border-left: 2px solid #0d0d0d;
+  border-right: 1px solid #0d0d0d;
+  word-break: normal;
+  pointer-events: none;
+}
+
+.collaboration-cursor__label {
+  position: absolute;
+  top: -1.45em;
+  left: -1px;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px 4px 4px 0;
+  color: #ffffff;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Direct Print A4 Styles */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 25mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .print-doc-canvas {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    min-height: auto !important;
+  }
+
+  /* Strip AI critique highlight colors when printing */
+  .critique-highlight,
+  .critique-highlight--red,
+  .critique-highlight--yellow,
+  mark[data-critique-id] {
+    background-color: transparent !important;
+    border-bottom: none !important;
+    padding: 0 !important;
+    color: inherit !important;
+  }
+
+  .ProseMirror table {
+    page-break-inside: auto;
+  }
+
+  .ProseMirror tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  .ProseMirror h2,
+  .ProseMirror h3 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+}
